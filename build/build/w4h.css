@@ -1,0 +1,94 @@
+/* ===== Word AI Alt layer 4 (h), round 3: narrow windows like Word for the web, no scroll box ===== */
+#ribbon,.ribwrap .ribbon{overflow:hidden!important;scrollbar-width:none}
+#ribbon::-webkit-scrollbar{display:none}
+body:not([data-ribbon="single"]) #ribMore{display:none!important}
+.w4gb{display:none!important}
+.grp.w4c>.gr,.grp.w4c>.gr2{display:none!important}
+.grp.w4c>.w4gb{display:flex!important}
+.w4gb{flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-width:44px;padding:4px 6px 0}
+.w4gb .i20{width:24px!important;height:24px!important}
+.w4gb .lb{font-size:11.5px;white-space:nowrap}
+.w4gb .chev{font-size:8px;opacity:.75}
+.w4gb[aria-expanded="true"]{background:var(--hover)}
+/* the flyout of a collapsed group: the group's own controls, its caption under them */
+.w4gpop{position:fixed;left:0;top:0;width:max-content;z-index:120;background:var(--rib,var(--panel));color:var(--fg);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.22);padding:6px 8px 2px;display:flex;flex-direction:column;align-items:stretch}
+.w4gpop>.gr{display:flex!important}
+.w4gpop>.w4gpl{font-size:11px;color:var(--muted);text-align:center;padding:3px 0 2px}
+/* 1) Clipboard small buttons drop their captions; the Styles gallery shows one style */
+body.w4n1:not([data-ribbon="single"]) .grp[data-g="Clipboard"] .col .tb.sm .lb{display:none}
+body.w4n1:not([data-ribbon="single"]) .grp.styles .sgal{grid-template-columns:repeat(1,120px)!important}
+body.w4n1:not([data-ribbon="single"]) .grp.styles .sgal button:nth-child(n+2){display:none!important}
+/* 2) Font re-flows to three rows: name + size / B I U ab x₂ x² / Aa, highlight, colour, grow, shrink, clear */
+body.w4n2:not([data-ribbon="single"]) .grp[data-g="Font"] .gr2{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;width:186px;align-content:flex-start;row-gap:0}
+body.w4n2:not([data-ribbon="single"]) .grp[data-g="Font"] .gr2>.row{display:contents!important}
+body.w4n2:not([data-ribbon="single"]) .grp[data-g="Font"] #fontSel{width:122px!important}
+body.w4n2:not([data-ribbon="single"]) .grp[data-g="Font"] .gr2 :is([data-cmd="growFont"],[data-cmd="shrinkFont"],[data-cmd="removeFormat"]){order:2}
+body.w4n2:not([data-ribbon="single"]) .grp[data-g="Font"] .gr2 :is(select,[data-cmd="bold"],[data-cmd="italic"],[data-cmd="underline"],[data-cmd="strikeThrough"],[data-cmd="subscript"],[data-cmd="superscript"]){order:0}
+body.w4n2:not([data-ribbon="single"]) .grp[data-g="Font"] .gr2>.row>*{order:1}
+body.w4n2:not([data-ribbon="single"]) .grp[data-g="Font"] .gr2>.row>:is(select,[data-cmd="bold"],[data-cmd="italic"],[data-cmd="underline"],[data-cmd="strikeThrough"],[data-cmd="subscript"],[data-cmd="superscript"]){order:0}
+body.w4n2:not([data-ribbon="single"]) .grp[data-g="Font"] .gr2>.row>:is([data-cmd="growFont"],[data-cmd="shrinkFont"],[data-cmd="removeFormat"]){order:2}
+body.w4n2:not([data-ribbon="single"]) .ribwrap .grp[data-g="Font"] .gr2{gap:0!important;row-gap:0!important;column-gap:0!important;height:69px;align-items:center}
+body.w4n2:not([data-ribbon="single"]) .ribwrap .grp[data-g="Font"] .gr2 .ic{height:23px!important}
+body.w4n2:not([data-ribbon="single"]) .ribwrap .grp[data-g="Font"] .gr2 select{height:22px!important}
+/* 3) group buttons get tighter; 4) and drop their captions (below the narrowest Word reference, 760) */
+body.w4n3:not([data-ribbon="single"]) .rg>.grp{padding-left:3px!important;padding-right:3px!important}
+body.w4n3:not([data-ribbon="single"]) .w4gb{min-width:34px;padding:4px 3px 0}
+body.w4n4:not([data-ribbon="single"]) .w4gb .lb{display:none}
+body.w4n4:not([data-ribbon="single"]) .grp.w4c>.gl,body.w4n4:not([data-ribbon="single"]) .grp.w4c>.launch{display:none}
+body.w4n4:not([data-ribbon="single"]) .rg>.grp{padding-left:1px!important;padding-right:1px!important}
+body.w4n4:not([data-ribbon="single"]) .w4gb{min-width:28px;padding:6px 2px 0}
+/* tabs that do not fit sit behind the chevron after the last visible tab */
+.rtl{overflow:hidden!important}
+.rtl [data-rt].w4tabhid{display:none!important}
+.rtabs .rtl .w4tabmore{border:0;background:transparent;color:var(--fg);padding:6px 9px 7px;border-radius:5px 5px 0 0;flex:none}
+.rtabs .rtl .w4tabmore:hover{background:var(--hover)}
+.w4tabmore[hidden]{display:none!important}
+.w4tabmore .w4chv{display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.3px 1.3px 0;transform:rotate(45deg);margin-top:-4px}
+/* title-row buttons: Comments · Ask Claude (in Word's Catch up place) · Editing · Share; they shrink to icons in narrow windows */
+.tabacts #commentsBtn{order:1}.tabacts #askBtn{order:2}.tabacts #modeBtn{order:3}.tabacts #shareBtn{order:4}
+@media (max-width:820px){.rtabs .tabacts #askBtn .lbl{display:none}}
+@media (max-width:640px){.rtabs .tabacts .btn .lbl{display:none}.rtabs .tabacts .btn{padding:3px 7px}}
+/* labels of the title-row buttons stay until Word's narrow steps (older rules hid them from 1100 / 900) */
+@media (min-width:821px){.rtabs .tabacts .btn .lbl{display:inline!important}}
+@media (min-width:641px) and (max-width:820px){.rtabs .tabacts .btn:not(#askBtn) .lbl{display:inline!important}}
+/* ===== Classic ribbon at Word's measures (bench/word d-开始_tab.jpg, 1920 px): card 100 px, rows on a 28 px pitch ===== */
+body:not([data-ribbon="single"]) .ribwrap .ribbon{padding:5px 4px 3px}
+body:not([data-ribbon="single"]) .ribwrap .grp>.gr{min-height:70px;height:70px;align-items:center}
+body:not([data-ribbon="single"]) .ribwrap .grp>.gl{font-size:11px;line-height:16px;padding-top:1px}
+body:not([data-ribbon="single"]) .ribwrap .gr2{gap:4px}
+body:not([data-ribbon="single"]) .ribwrap .grp .row .ic{width:28px;height:28px}
+body:not([data-ribbon="single"]) .ribwrap .grp .row .ic.dd{width:15px}
+body:not([data-ribbon="single"]) .ribwrap .grp .row select#fontSel{width:127px;height:24px;margin-right:0;border-radius:4px 0 0 4px}
+body:not([data-ribbon="single"]) .ribwrap .grp .row select#sizeSel{width:57px;height:24px;margin-right:8px;border-radius:0 4px 4px 0;border-left:0}
+body:not([data-ribbon="single"]) .ribwrap .grp[data-g="Clipboard"] .col{gap:4px}
+body:not([data-ribbon="single"]) .ribwrap .grp[data-g="Clipboard"] .col .tb.sm .lb,body:not([data-ribbon="single"]) .ribwrap .grp[data-g="Editing"] .col .tb.sm .lb{font-size:12.5px}
+body:not([data-ribbon="single"]) .ribwrap .grp[data-g="Editing"] .col{gap:4px}
+body:not([data-ribbon="single"]) .ribwrap .split.big .tb.big{height:48px}
+body:not([data-ribbon="single"]) .ribwrap .tb.big .lb{font-size:12px}
+body:not([data-ribbon="single"]) .ribwrap .tb.big .i20{width:26px;height:26px}
+body:not([data-ribbon="single"]) .ribwrap .grp.styles .sgal{grid-template-columns:repeat(3,120px)!important;grid-auto-rows:52px;gap:8px;padding:4px;border:1px solid var(--line);border-right:0;border-radius:6px 0 0 6px}
+body:not([data-ribbon="single"]) .ribwrap .grp.styles .sgmore{height:62px;align-self:center;border:1px solid var(--line);border-radius:0 6px 6px 0;width:24px}
+body:not([data-ribbon="single"]) .ribwrap .grp.styles .sgal button{border-radius:5px}
+body:not([data-ribbon="single"]) .ribwrap .grp.styles .sgal .sn{font-size:15px}
+body:not([data-ribbon="single"]) .ribwrap .grp.styles .sgal button[data-sty="h1"] .sn{font-size:19px!important}
+body:not([data-ribbon="single"]) .ribwrap .grp.styles .sgal .sf{font-size:10.5px}
+body.w4n1:not([data-ribbon="single"]) .ribwrap .grp.styles .sgal{grid-template-columns:repeat(1,120px)!important}
+/* colour accents like Word's icons (own drawings) */
+.i20 .acO{stroke:#e38b2c}.i20 .acOf{fill:#e38b2c;stroke:none}.i20 .acP{stroke:#c45cc4}.i20 .acPf{fill:#c45cc4;stroke:none}.i20 .acB{stroke:#3b82e0}.i20 .acBf{fill:#3b82e0;stroke:none}.i20 .acY{stroke:#e8b923}.i20 .acR{stroke:#e04a3a}.i20 .acG{stroke:#2e9e5b}
+/* thin chevrons, as Word draws them */
+.ribwrap :is(.ic.dd,.chev,.sgmore),.rtabs .tabacts .btn .chev{font-size:0!important;display:inline-flex;align-items:center;justify-content:center}
+.ribwrap :is(.ic.dd,.chev,.sgmore)::after,.rtabs .tabacts .btn .chev::after{content:"";display:inline-block;width:5px;height:5px;border:solid currentColor;border-width:0 1.2px 1.2px 0;transform:rotate(45deg);margin-top:-3px;opacity:.9}
+.ribwrap .tb.big>.chev{margin-top:1px;height:8px}
+.ribwrap .split.big>.ic.dd{height:16px}
+.w4gpop>.gr{flex-wrap:wrap!important;max-width:calc(100vw - 30px)}
+/* three-row Font, sized so each row holds exactly Word's set (name + size / B I U ab x₂ x² / Aa highlight colour grow shrink clear) */
+body.w4n2:not([data-ribbon="single"]) .ribwrap .grp[data-g="Font"] .gr2{width:200px!important}
+body.w4n2:not([data-ribbon="single"]) .ribwrap .grp[data-g="Font"] .gr2 select#fontSel{width:138px!important}
+body.w4n2:not([data-ribbon="single"]) .ribwrap .grp[data-g="Font"] .gr2 select#sizeSel{width:57px!important;margin-right:4px!important}
+body.w4n2:not([data-ribbon="single"]) .ribwrap .grp[data-g="Font"] .gr2 .ic{width:26px!important}
+body.w4n2:not([data-ribbon="single"]) .ribwrap .grp[data-g="Font"] .gr2 .ic.dd{width:13px!important}
+
+/* Voice (Dictate) and Speech (Read Aloud) show only when the Claude app gives this page dictation / a voice */
+.grp:has(#dictBtn[hidden]),.grp:has(#readBtn[hidden]){display:none!important}
+#dictBtn.on,#readBtn.on{background:var(--accent-soft);color:var(--accent)}
+body:not([data-ribbon="single"]) #ribbon #dictBtn .lbl{display:inline!important}

@@ -43,5 +43,8 @@ exec(open(H + "/fx1_patch.py", encoding="utf-8").read())
 exec(open(H + "/r3_patch.py", encoding="utf-8").read())
 exec(open(H + "/ex1_patch.py", encoding="utf-8").read())
 exec(open(H + "/qa_r4_patch.py", encoding="utf-8").read())
+exec(open(H + "/tier_patch.py", encoding="utf-8").read())
+exec(open(H + "/ask_attach_patch.py", encoding="utf-8").read())  # attach files to Ask Claude, one Ask Claude entry, 2026-12-03
+exec(open(H + "/copy_prompt_patch.py", encoding="utf-8").read())  # shared copy: "Make your own copy" when Claude is off, 2026-12-03
 open(APP, "w", encoding="utf-8").write(s)
 print("ok", len(s))
